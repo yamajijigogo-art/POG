@@ -112,24 +112,35 @@ def get_data():
 
         record = record.split("[")[0].strip()
 
+
         prize_num = 0
 
-        if "億" in prize:
-            oku, man = prize.replace(
-                "万円",
-                ""
-            ).split("億")
+        if prize != "取得失敗":
 
-            prize_num = (
-                int(oku) * 10000
-                + int(man.replace(",", ""))
-            )
+            try:
+                if "億" in prize:
+                    oku, man = prize.replace(
+                        "万円",
+                        ""
+                    ).split("億")
 
-        else:
-            prize_num = int(
-                prize.replace("万円", "")
-                .replace(",", "")
-            )
+                    prize_num = (
+                        int(oku) * 10000
+                        + int(man.replace(",", ""))
+                    )
+
+                else:
+                    prize_num = int(
+                        prize.replace("万円", "")
+                        .replace(",", "")
+                    )
+
+            except ValueError:
+                prize_num = 0
+
+        prize_num = 0
+
+
 
         horse_id = (
             url.rstrip("/")
