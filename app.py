@@ -231,11 +231,16 @@ else:
 
     for _, row in a_df.iterrows():
 
-        horse_url = df[
-            (df["owner"] == "A")
-            & (df["horse"] == row["馬名"])
-        ]["url"].iloc[0]
+matched = df[
+    (df["owner"].astype(str).str.strip() == "A")
+    & (df["horse"].astype(str).str.strip() == str(row["馬名"]).strip())
+]["url"]
 
+if not matched.empty:
+    horse_url = matched.iloc[0]
+else:
+    horse_url = ""
+    print(f"URLが見つかりません：{row['馬名']}")
         st.markdown(
             f"""
 <span style="font-size:16px;">
